@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPT-SoVITS 音声合成デモ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">GPT-SoVITS</p>
+      <h1>あなたの声で訪問者の文章を話す</h1>
+      <p class="lead">
+        GPT-SoVITS の最新APIを使い、参照音声をもとに入力文を合成します。
+        先に推論サーバーを起動し、APIエンドポイントを設定してください。
+      </p>
+    </header>
+
+    <section class="panel">
+      <h2>API設定</h2>
+      <div class="grid">
+        <div>
+          <label for="apiBase" class="label">API Base URL</label>
+          <input id="apiBase" type="url" placeholder="http://127.0.0.1:9880" />
+        </div>
+        <div>
+          <label for="apiPath" class="label">API Path</label>
+          <input id="apiPath" type="text" placeholder="/api/tts" />
+        </div>
+      </div>
+      <p class="hint">例: GPT-SoVITS WebUIのAPIを有効化し、/api/tts を指定します。</p>
+    </section>
+
+    <section class="panel">
+      <h2>参照音声</h2>
+      <div class="grid">
+        <div>
+          <label for="refAudio" class="label">参照音声ファイル</label>
+          <input id="refAudio" type="file" accept="audio/*" />
+        </div>
+        <div>
+          <label for="promptText" class="label">参照音声の文字起こし</label>
+          <input id="promptText" type="text" placeholder="参照音声の内容を入力" />
+        </div>
+        <div>
+          <label for="promptLang" class="label">参照音声の言語</label>
+          <select id="promptLang">
+            <option value="ja">日本語</option>
+            <option value="en">English</option>
+            <option value="zh">中文</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <label for="text" class="label">読み上げる文章</label>
+      <textarea id="text" rows="6" placeholder="ここに文章を入力してください…"></textarea>
+      <div class="grid">
+        <div>
+          <label for="textLang" class="label">読み上げ言語</label>
+          <select id="textLang">
+            <option value="ja">日本語</option>
+            <option value="en">English</option>
+            <option value="zh">中文</option>
+          </select>
+        </div>
+        <div>
+          <label for="speed" class="label">速度</label>
+          <input id="speed" type="range" min="0.6" max="1.6" step="0.1" value="1.0" />
+          <span id="speedValue" class="value"></span>
+        </div>
+        <div>
+          <label for="temperature" class="label">温度</label>
+          <input id="temperature" type="range" min="0.2" max="1.2" step="0.1" value="0.9" />
+          <span id="temperatureValue" class="value"></span>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="synthesize" class="primary">合成する</button>
+        <button id="reset" class="ghost">クリア</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>合成結果</h2>
+      <audio id="player" controls></audio>
+      <p id="status" class="hint">準備完了</p>
+    </section>
+
+    <section class="panel note">
+      <h2>注意点</h2>
+      <ul>
+        <li>GPT-SoVITS の推論サーバーが必要です。APIが有効になっていることを確認してください。</li>
+        <li>参照音声は短く明瞭なものを推奨します。</li>
+        <li>このページは音声ファイルをサーバーに送信して合成します。</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
